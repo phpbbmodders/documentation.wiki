@@ -1,4 +1,4 @@
-# phpBB Modders Documentation
+# Documentation
 
 This wiki contains setup, deployment, and administration documentation for the [phpBB Modders Documentation](https://github.com/phpbbmodders/documentation) extension.
 
