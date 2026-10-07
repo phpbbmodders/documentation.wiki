@@ -170,9 +170,11 @@ If the rebuild introduces a new language or top-level section, use **Resync perm
 
 ## Search
 
-The build writes a [Pagefind](https://pagefind.app/) search index for each language and top-level section, at `<lang>/<section>/pagefind/`.
+For each language and top-level section, the build writes a [Pagefind](https://pagefind.app/) search index at `<lang>/<section>/pagefind/` and a server-side index at `<lang>/<section>/search-index.json`.
 
-Full-text search runs in the visitor's browser and needs JavaScript. The Documentation extension only gives the browser the indexes for sections the current user may read.
+With JavaScript, search runs in the visitor's browser with Pagefind, and the Documentation extension only gives the browser the indexes for sections the current user may read. Without JavaScript, or when a build has no Pagefind indexes, the extension searches the server-side indexes of those same sections instead.
+
+The number of results shown is set by **Search results limit** in the extension settings (10-200, default 50).
 
 Rebuild the Hugo site after documentation changes so the search indexes stay in step with the generated pages.
 
