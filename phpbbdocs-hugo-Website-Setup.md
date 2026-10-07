@@ -7,7 +7,7 @@ This guide explains how to use [phpbbdocs-hugo](https://github.com/phpbbmodders/
 The projects have separate responsibilities:
 
 - **phpbbdocs-hugo** handles documentation sources, translations, Hugo templates, and building the static site.
-- **Documentation** integrates the generated site into phpBB and serves the files from its docs build path, `store/phpbbmodders_documentation/` by default.
+- **Documentation** integrates the generated site into phpBB and serves the files from its docs build path, `store/docs_build/` by default.
 
 ## Requirements
 
@@ -49,18 +49,18 @@ If translations or developer documentation are being maintained, complete the ap
 
 ## Build the website
 
-The Documentation extension expects the generated Hugo site in phpBB's `store/phpbbmodders_documentation/` directory by default. Keeping it outside the extension's own directory means updating the extension doesn't delete it.
+The Documentation extension expects the generated Hugo site in phpBB's `store/docs_build/` directory by default. Keeping it outside the extension's own directory means updating the extension doesn't delete it.
 
 From the `phpbbdocs-hugo` repository, run:
 
 ```bash
-./phpbbdocs_hugo.sh all /path/to/phpbb/store/phpbbmodders_documentation
+./phpbbdocs_hugo.sh all /path/to/phpbb/store/docs_build
 ```
 
 For example, if phpBB is installed at `/var/www/phpbb`:
 
 ```bash
-./phpbbdocs_hugo.sh all /var/www/phpbb/store/phpbbmodders_documentation
+./phpbbdocs_hugo.sh all /var/www/phpbb/store/docs_build
 ```
 
 The directory is created by the first build; enabling the extension doesn't create it.
@@ -70,7 +70,7 @@ The directory is created by the first build; enabling the extension doesn't crea
 A single language can also be built:
 
 ```bash
-./phpbbdocs_hugo.sh fr /var/www/phpbb/store/phpbbmodders_documentation
+./phpbbdocs_hugo.sh fr /var/www/phpbb/store/docs_build
 ```
 
 For the live website, a full `all` build is normally preferred so all available languages are regenerated together.
@@ -92,12 +92,12 @@ Enable the extension from:
 When the Hugo output is written directly to:
 
 ```text
-store/phpbbmodders_documentation/
+store/docs_build/
 ```
 
 the extension's default docs build path can be used without further configuration. A build kept elsewhere can be set in the extension's settings under **Docs build path**.
 
-Boards upgraded from an earlier version keep using `ext/phpbbmodders/documentation/docs-build/` if a build was already there. Move it to `store/phpbbmodders_documentation/` and update the docs build path, because updating the extension replaces its directory and deletes the build.
+Boards upgraded from an earlier version keep an earlier default, `ext/phpbbmodders/documentation/docs-build/` or `store/phpbbmodders_documentation/`, if a build was already there. A build inside the extension's directory should be moved to `store/docs_build/` and the docs build path updated, because updating the extension replaces its directory and deletes the build; the settings page warns about this. If a build is moved without updating the setting, the extension reads it from `store/docs_build/` and the settings page asks for the setting to be updated.
 
 The documentation is then available through phpBB at:
 
@@ -159,7 +159,7 @@ cd /path/to/phpbbdocs-hugo
 
 git pull --ff-only
 ./pull_upstream_docs.sh
-./phpbbdocs_hugo.sh all /path/to/phpbb/store/phpbbmodders_documentation
+./phpbbdocs_hugo.sh all /path/to/phpbb/store/docs_build
 ```
 
 If translations or developer documentation have changed, update or rebuild those sources before running the final `phpbbdocs_hugo.sh` command.
